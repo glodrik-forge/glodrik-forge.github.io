@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: MIT
+---
+name: Bug report
+description: Report something that is not working in the Glodrik website.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Search
+        [existing issues](https://github.com/glodrik-forge/glodrik-forge.github.io/issues?q=is%3Aissue)
+        before opening a new one. Remove passwords, tokens, private URLs, and sensitive logs before posting.
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      description: Link to the affected page on glodrik.com or give the path in a local preview.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: Include these if the problem affects how a page looks or behaves.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the shortest set of steps that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact error message if one appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Logs, screenshots, or other details
+      description: Add relevant environment details or attach a small, redacted example.
+...
