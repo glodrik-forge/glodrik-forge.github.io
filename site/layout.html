@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 René Koch -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181b1d">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  $canonical
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/favicon-16.png" sizes="16x16">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Glodrik home">
+        <img src="/assets/glodrik-wordmark.webp" width="900" height="273" alt="Glodrik">
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/docs/"$docs_current>Docs</a>
+        <a href="/blog/"$blog_current>Blog</a>
+      </nav>
+      <a class="button button-outline source-link" href="$repository">GitHub</a>
+    </div>
+  </header>
+  <main id="main">
+    $body
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/glodrik-mark.webp" width="120" height="120" alt="">
+        <span>Glodrik</span>
+      </div>
+      <p>© 2026 René Koch · <a href="/license/">Site licenses</a></p>
+      <nav aria-label="Footer">
+        <a href="/docs/">Docs</a>
+        <a href="/blog/">Blog</a>
+        <a href="$repository">Source code</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

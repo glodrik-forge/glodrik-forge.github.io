@@ -1,0 +1,8 @@
+domain = "glodrik.com"
+repository = "https://github.com/glodrik-forge/glodrik"
+
+[[posts]]
+slug = "introducing-glodrik"
+title = "Introducing Glodrik"
+date = 2026-12-05
+summary = "Why we’re building an open-source Ansible platform, what you can try today, and where to follow development."
