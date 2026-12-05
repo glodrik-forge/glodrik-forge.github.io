@@ -18,7 +18,7 @@ The build uses Python's standard library and checks local links, anchors, and as
 
 | What | Where |
 | --- | --- |
-| Homepage and documentation landing page | [`content/`](content/) |
+| Homepage, blog and license pages | [`content/`](content/) |
 | Site header and footer | [`site/layout.html`](site/layout.html) |
 | Styles and images | [`site/assets/`](site/assets/) |
 | Blog post metadata and article bodies | [`site.toml`](site.toml) and [`content/blog/`](content/blog/) |

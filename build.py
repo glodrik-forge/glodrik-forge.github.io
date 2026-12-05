@@ -70,7 +70,6 @@ def build():
             title=escape(f"{title} · Glodrik" if url != "/" else title),
             description=escape(description, quote=True),
             canonical=canonical,
-            docs_current=' aria-current="page"' if url == "/docs/" else "",
             blog_current=(' aria-current="page"' if url == "/blog/" else
                           ' aria-current="location"' if url.startswith("/blog/") else ""),
             body=body,
@@ -83,7 +82,6 @@ def build():
     shutil.copytree(ROOT / "LICENSES", OUTPUT / "licenses")
     page("/", "Glodrik · Ansible automation for your team",
          "A self-hosted, open-source Ansible platform for projects, inventories, templates, and jobs.", content("home.html"))
-    page("/docs/", "Documentation", "Install a Glodrik development build and find component guides.", content("docs.html"))
     page("/license/", "Site licenses", "Licenses for the Glodrik website, artwork, and font.", content("license.html"))
     page("/404.html", "Page not found", "This page could not be found.", content("404.html"))
 

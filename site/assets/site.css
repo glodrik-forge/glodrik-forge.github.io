@@ -160,7 +160,7 @@ h3 { font-size: 1.18rem; letter-spacing: -.025em; font-weight: 650; }
 
 .showcase { padding-top: 0; }
 .showcase > h2 { margin-bottom: 1.4rem; }
-.showcase-grid, .resource-grid {
+.showcase-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.9rem, 2vw, 1.5rem);
@@ -202,10 +202,8 @@ h3 { font-size: 1.18rem; letter-spacing: -.025em; font-weight: 650; }
 .launch-panel .actions { justify-content: center; margin-block: 1.2rem .85rem; }
 .blog-link { color: var(--automation); font-size: .925rem; }
 
-.resource, .post-card { padding: clamp(1.15rem, 2.6vw, 1.7rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-.resource p, .post-card p { color: var(--muted); margin-top: .65rem; }
-.resource h2 { font-size: 1.45rem; }
-.resource .button { margin-top: 1.2rem; }
+.post-card { padding: clamp(1.15rem, 2.6vw, 1.7rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.post-card p { color: var(--muted); margin-top: .65rem; }
 
 .page { padding-block: clamp(3rem, 7vw, 6rem); }
 .page-heading { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
@@ -244,7 +242,7 @@ h3 { font-size: 1.18rem; letter-spacing: -.025em; font-weight: 650; }
 }
 
 @media (max-width: 36rem) {
-  .showcase-grid, .resource-grid { grid-template-columns: 1fr; }
+  .showcase-grid { grid-template-columns: 1fr; }
   .feature-links { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .4rem 0; }
   .feature-links a { justify-content: flex-start; gap: .4rem; padding: .65rem .3rem; font-size: .84rem; }
   .feature-links li:nth-child(odd) { border-inline-start: 0; }
