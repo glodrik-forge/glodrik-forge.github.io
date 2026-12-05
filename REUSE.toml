@@ -12,7 +12,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 
 # The site's code and configuration.
 [[annotations]]
-path = ["site.toml", ".gitignore"]
+path = ["site.toml", ".gitignore", "AGENTS.md"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 René Koch"
 SPDX-License-Identifier = "MIT"
