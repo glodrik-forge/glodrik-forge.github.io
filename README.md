@@ -31,6 +31,12 @@ in screenshots.
 Submit changes to the source files. The [Website workflow](.github/workflows/pages.yml) builds them and checks
 links on pull requests. Report site issues through the [issue chooser](https://github.com/glodrik-forge/glodrik-forge.github.io/issues/new/choose).
 
+## :robot: AI attribution
+
+[AIA Primarily AI, New content, Human-initiated, Reviewed, Claude Opus 5.5, GPT-6.2 Sol v1.0](https://aiattribution.github.io/)
+
+This website is written with AI. Human authors decide what is built, and review and approve every change.
+
 ## :page_facing_up: License
 
 Copyright © 2026 René Koch.
