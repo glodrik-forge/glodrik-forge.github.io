@@ -1,6 +1,26 @@
-<p>Glodrik is an open-source platform for teams that run Ansible. Keep your playbooks in Git, define who can launch them and on which hosts, and give the team a shared record of what ran.</p>
-<h2>How a run comes together</h2>
-<p>A project brings playbooks in from Git. An inventory describes the hosts, and a template ties a playbook and inventory to the credentials and execution environment it needs. Surveys let the person launching a job supply values, with follow-up questions that depend on earlier answers.</p>
-<p>When the job runs, you can follow its output in the browser and inspect the results per host. For regular work, schedule the template. For work that runs outside Glodrik, the reporting collection can send the results back into the same job history.</p>
-<h2>Try a development build</h2>
-<p>The <a href="https://docs.glodrik.com/get-started/install/">Podman install guide</a> walks through a single-machine setup for evaluation, and the <a href="https://docs.glodrik.com/">documentation</a> covers everything else. Follow changes and share feedback in the <a href="$repository">Glodrik repository</a>.</p>
+<p>When a deployment finishes, the next person on call should be able to see which commit ran, which hosts changed, and where a task failed. Glodrik gives teams that record alongside the playbooks, inventories, and settings they use to run Ansible.</p>
+
+<h2>From a Git commit to a job</h2>
+<p>Sync playbooks, roles, and collections from Git on demand, on a schedule, before a launch, or when your Git server sends a push webhook. A template saves the playbook, inventory, credentials, and container image so your team can launch the same operation again.</p>
+<p>A launch survey can ask for the target environment, then require a change ticket only for production. A rolling deployment can ask how many servers to update per batch. Build the survey visually or in YAML, then preview each branch before running anything. <a href="https://docs.glodrik.com/use/surveys/">Read the survey guide</a>.</p>
+<figure class="post-figure">
+  <div class="app-shot">
+    <a href="/assets/screenshots/survey.webp">
+      <img src="/assets/screenshots/survey.webp" width="1076" height="1042" alt="The Demo Deployment survey map branches into Production only when production is selected." loading="lazy">
+    </a>
+  </div>
+  <figcaption>The Demo Deployment survey asks for a change ticket on the production branch.</figcaption>
+</figure>
+<p>Follow output as it arrives, filter by host or result, and inspect what happened on each host and task. Compare two runs side by side or relaunch with the original commit or the latest one. Schedules show upcoming runs in your time zone and record why a run was skipped. Notifications can send results by email, Slack, or Microsoft Teams.</p>
+
+<h2>See which hosts you’re targeting</h2>
+<p>Maintain hosts and groups by hand or feed an inventory from several sources, including Git, NetBox, Foreman or Red Hat Satellite, Amazon EC2, and Checkmk. Variable views show where values came from, which helps when a host or playbook gets an unexpected setting.</p>
+<p>Credentials are stored encrypted. A connection broker keeps SSH keys and passwords out of the job’s execution environment, and gateways let workers reach hosts on separate networks. Teams can share resources through scoped roles, use OpenID Connect for sign-in, and review changes in the audit log.</p>
+
+<h2>Keep your existing Ansible workflow</h2>
+<p>Use <code>glodrik run</code> to test a playbook from your working copy, including uncommitted changes, on a Glodrik worker. The output streams to your terminal and the run is recorded in Glodrik. <a href="https://docs.glodrik.com/cli/test-runs/">Run from a working copy</a>.</p>
+<p>If you already run playbooks from a controller or CI runner, the <code>glodrik.report</code> callback sends the task results and recap to the same job history. Scripts can also launch and follow jobs through the REST API. <a href="https://docs.glodrik.com/collection/setup/">Install the reporting callback</a> · <a href="https://docs.glodrik.com/api/">Read the API guide</a></p>
+
+<h2>Try Glodrik</h2>
+<p>The installer runs Glodrik on one Linux host with rootless Podman and systemd user services. Start with the demo templates to see a job through from launch to host results. <a href="https://docs.glodrik.com/get-started/install/">Install with Podman</a> · <a href="https://docs.glodrik.com/get-started/first-job/">Run your first job</a></p>
+<p>Glodrik is licensed under AGPL-3.0-or-later, and the reporting collection under GPL-3.0-or-later. If you have a question, find a problem, or have an idea, we’d like to hear from you. <a href="$repository/releases">See releases on GitHub</a> · <a href="$repository/issues/new/choose">Share feedback</a></p>

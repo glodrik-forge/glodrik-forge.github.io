@@ -3,6 +3,6 @@ repository = "https://github.com/glodrik-forge/glodrik"
 
 [[posts]]
 slug = "introducing-glodrik"
-title = "Introducing Glodrik"
-date = 2026-12-05
-summary = "Why we’re building an open-source Ansible platform, what you can try today, and where to follow development."
+title = "Introducing Glodrik 0.1.0"
+date = 2026-12-07
+summary = "Our first release brings Git-backed projects, repeatable Ansible jobs, and a shared run history to one self-hosted platform."
