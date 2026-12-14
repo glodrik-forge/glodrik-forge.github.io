@@ -6,3 +6,9 @@ slug = "introducing-glodrik"
 title = "Introducing Glodrik 0.1.0"
 date = 2026-12-07
 summary = "Our first release brings Git-backed projects, repeatable Ansible jobs, and a shared run history to one self-hosted platform."
+
+[[posts]]
+slug = "glodrik-0-2-0"
+title = "Glodrik 0.2.0 is here"
+date = 2026-12-14
+summary = "Host your own Ansible Galaxy with the Library and run playbooks against Windows hosts over WinRM or SSH."

@@ -11,7 +11,7 @@
       <p class="release-note"><span class="release-dot" aria-hidden="true"></span> In active development</p>
     </div>
     <div class="app-shot hero-shot">
-      <img src="/assets/screenshots/overview.webp" width="1440" height="910" alt="Glodrik Overview with job totals, run activity, and recent jobs" fetchpriority="high">
+      <img src="/assets/screenshots/overview.webp" width="1440" height="1140" alt="Glodrik Overview with job totals, activity charts, and recent failures" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -20,6 +20,7 @@
     <li><a href="#projects"><svg class="feature-icon" aria-hidden="true"><use href="/assets/icons.svg#layers"/></svg>Git-backed projects</a></li>
     <li><a href="#features"><svg class="feature-icon" aria-hidden="true"><use href="/assets/icons.svg#question"/></svg>Dynamic surveys</a></li>
     <li><a href="#jobs"><svg class="feature-icon" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg>Live job output</a></li>
+    <li><a href="#library"><svg class="feature-icon library-icon" aria-hidden="true"><use href="/assets/icons.svg#archive"/></svg>Self-hosted Galaxy</a></li>
     <li><a href="#team-access"><svg class="feature-icon" aria-hidden="true"><use href="/assets/icons.svg#users"/></svg>Team access</a></li>
   </ul>
 </nav>
@@ -50,7 +51,7 @@
         </div>
       </div>
       <div class="app-shot">
-        <img src="/assets/screenshots/project.webp" width="1280" height="920" alt="A Git project’s Content tab showing discovered playbooks" loading="lazy">
+        <img src="/assets/screenshots/project.webp" width="1340" height="735" alt="A Git project’s Content tab showing discovered playbooks, roles, and collections" loading="lazy">
       </div>
     </article>
     <article class="feature-panel" id="jobs">
@@ -62,18 +63,29 @@
         </div>
       </div>
       <div class="app-shot">
-        <img src="/assets/screenshots/job.webp" width="1280" height="920" alt="A successful job showing Ansible task output and host results" loading="lazy">
+        <img src="/assets/screenshots/job.webp" width="1440" height="1088" alt="A successful job showing Ansible task output and the play recap" loading="lazy">
       </div>
     </article>
   </div>
-  <article class="feature-panel inventory-panel">
+  <article class="feature-panel feature-wide library-panel" id="library">
+    <div>
+      <svg class="feature-icon library-icon" aria-hidden="true"><use href="/assets/icons.svg#archive"/></svg>
+      <h3>Your own Ansible Galaxy.</h3>
+      <p>Publish private collections, copy content from other Galaxy servers, and install collections and standalone roles with <code>ansible-galaxy</code>.</p>
+      <a href="/blog/glodrik-0-2-0/#library">Explore the Library</a>
+    </div>
+    <div class="app-shot">
+      <img src="/assets/screenshots/library.webp" width="1280" height="805" alt="The Glodrik Library catalog with published and synced Ansible collections" loading="lazy">
+    </div>
+  </article>
+  <article class="feature-panel feature-wide">
     <div>
       <svg class="feature-icon" aria-hidden="true"><use href="/assets/icons.svg#inventory"/></svg>
       <h3>Know what you’re targeting.</h3>
       <p>Manage hosts and groups by hand or sync them from inventory sources.</p>
     </div>
     <div class="app-shot">
-      <img src="/assets/screenshots/inventory.webp" width="1340" height="570" alt="The Production inventory’s Hosts tab with addresses and inventory sources" loading="lazy">
+      <img src="/assets/screenshots/inventory.webp" width="1340" height="858" alt="The Production inventory’s Hosts tab with addresses and inventory sources" loading="lazy">
     </div>
   </article>
   <div class="supporting-features">

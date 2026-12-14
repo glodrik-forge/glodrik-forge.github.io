@@ -1,0 +1,36 @@
+<p>Glodrik 0.2.0 adds two ways to bring more of your Ansible work into Glodrik. The Library gives each organization its own Galaxy server for collections and roles. Windows support lets you run playbooks against Windows hosts and inspect their results alongside your Linux jobs.</p>
+
+<h2 id="library">Run your own Ansible Galaxy</h2>
+<p>If several teams use the same baseline roles, they can install a pinned version from your Glodrik Library. Publish a private collection from the web UI or with <code>ansible-galaxy collection publish</code>. Give teams access to the namespace, then point <code>ansible-galaxy</code> at the server shown under <strong>Library → Use the Library</strong>. It accepts personal API tokens for installs.</p>
+<p>Keep the upstream content you depend on in the same Library. A remote source can copy collections from Ansible Galaxy, Automation Hub, or another Glodrik instance. Choose which content and versions to sync, and schedule updates when you’re ready. Standalone roles can also come from a Git repository.</p>
+<figure class="post-figure">
+  <div class="app-shot">
+    <a href="/assets/screenshots/library-collection.webp">
+      <img src="/assets/screenshots/library-collection.webp" width="1280" height="570" alt="The Contents tab of the demo Windows collection lists modules, roles, and playbooks." loading="lazy">
+    </a>
+  </div>
+  <figcaption>Browse a collection’s contents and documentation, check its versions, and see which projects use it.</figcaption>
+</figure>
+
+<h2 id="windows">Automate Windows hosts</h2>
+<p>Connect to Windows machines over WinRM or SSH, directly or through a gateway. For example, a Windows team can schedule a baseline run for its IIS servers and use the job’s <strong>Hosts</strong> tab to see which servers changed. Create a Windows machine credential with the login method you use, such as Kerberos for a domain account over WinRM. Start with a single host to verify connectivity before expanding the run.</p>
+<figure class="post-figure">
+  <div class="app-shot">
+    <a href="/assets/screenshots/windows.webp">
+      <img src="/assets/screenshots/windows.webp" width="1440" height="1088" alt="The Hosts tab of a successful Windows baseline job shows which servers changed." loading="lazy">
+    </a>
+  </div>
+  <figcaption>A Windows baseline job in the Glodrik showcase, with results for each server.</figcaption>
+</figure>
+
+<h2>Install or upgrade</h2>
+<p>The Podman installer is now an Ansible playbook distributed with each release. If you’re upgrading a 0.1.0 instance, set aside time to back up PostgreSQL 18 and restore the data on PostgreSQL 19. <a href="$repository/releases">See releases on GitHub</a> · <a href="https://docs.glodrik.com/administration/backup-and-upgrade/">Read the upgrade guide</a></p>
+
+<h2>What changed in 0.2.0</h2>
+<ul>
+  <li><strong>Library.</strong> Publish collections and standalone roles, or sync content from other Galaxy servers.</li>
+  <li><strong>Windows hosts.</strong> Run playbooks over WinRM or SSH, including through gateways.</li>
+  <li><strong>Prompt on launch.</strong> Let users choose settings such as the inventory, credentials, or host limit when they start a job.</li>
+  <li><strong>Parallel jobs.</strong> Workers can run multiple playbooks and project or inventory syncs at the same time.</li>
+  <li><strong>Clearer job output.</strong> See color-coded results and expand multi-line task messages.</li>
+</ul>
