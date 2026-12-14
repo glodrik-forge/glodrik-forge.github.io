@@ -63,13 +63,17 @@ def build():
         suffix = "index.html" if url.endswith("/") else ""
         destination = OUTPUT / (url.lstrip("/") + suffix)
         destination.parent.mkdir(parents=True, exist_ok=True)
+        address = escape(f"https://{settings['domain']}{url}", quote=True)
         canonical = "" if url == "/404.html" else (
-            f'<link rel="canonical" href="https://{escape(settings["domain"] + url, quote=True)}">'
+            f'<link rel="canonical" href="{address}">\n  <meta property="og:url" content="{address}">'
         )
         destination.write_text(layout.substitute(
             title=escape(f"{title} · Glodrik" if url != "/" else title),
             description=escape(description, quote=True),
             canonical=canonical,
+            domain=escape(settings["domain"], quote=True),
+            share_title=escape(title, quote=True),
+            page_type="article" if url.startswith("/blog/") and url != "/blog/" else "website",
             blog_current=(' aria-current="page"' if url == "/blog/" else
                           ' aria-current="location"' if url.startswith("/blog/") else ""),
             body=body,

@@ -24,6 +24,13 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 René Koch"
 SPDX-License-Identifier = "LicenseRef-Glodrik-Trademark"
 
+# The social preview card: screenshots and the forge illustration, with Glodrik's wordmark on it.
+[[annotations]]
+path = "site/assets/social-preview.png"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 René Koch"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-Glodrik-Trademark"
+
 [[annotations]]
 path = "site/assets/inter-latin-wght-normal.woff2"
 precedence = "closest"
