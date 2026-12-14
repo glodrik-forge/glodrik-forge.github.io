@@ -28,6 +28,8 @@ The build creates the post page and adds it to the blog index. If you replace a 
 `site/assets/screenshots/`, update its dimensions in `content/home.html` if they change. Use fictional demo data
 in screenshots.
 
+Links to the site show `site/assets/social-preview.png` (1280 × 640 px) with the page's title and description.
+
 Submit changes to the source files. The [Website workflow](.github/workflows/pages.yml) builds them and checks
 links on pull requests. Report site issues through the [issue chooser](https://github.com/glodrik-forge/glodrik-forge.github.io/issues/new/choose).
 
