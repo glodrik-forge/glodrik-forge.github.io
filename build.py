@@ -103,7 +103,7 @@ def build():
         </article>''')
         page(url, post["title"], post["summary"], f'''<article class="wrap page">
           <a class="back-link" href="/blog/">All posts</a>
-          <header class="page-heading">
+          <header class="page-heading post-heading">
             <p class="post-date">{time}</p>
             <h1>{title}</h1>
             <p class="lead">{summary}</p>

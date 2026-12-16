@@ -12,3 +12,9 @@ slug = "glodrik-0-2-0"
 title = "Glodrik 0.2.0 is here"
 date = 2026-12-14
 summary = "Host your own Ansible Galaxy with the Library and run playbooks against Windows hosts over WinRM or SSH."
+
+[[posts]]
+slug = "debugging-minimal-containers"
+title = "Debugging containers that have no shell"
+date = 2026-12-16
+summary = "Inspect processes, network ports and files in minimal containers with rootless Podman. See how Glodrik uses the same approach in glodrikctl debug."
