@@ -1,0 +1,26 @@
+<p>Glodrik 0.2.1 is out. You can now install Glodrik and its gateways with rootless Docker, set up Glodrik on Debian 13 or Ubuntu 26.04 LTS and troubleshoot running Glodrik containers with <code>glodrikctl debug</code>.</p>
+
+<figure class="post-figure">
+  <div class="app-shot">
+    <img src="/assets/release-0-2-1.webp" width="1536" height="1024" alt="A dwarf at an anvil beside the Glodrik 0.2.1 highlights for rootless Docker, container debugging and support for Debian 13 and Ubuntu 26.04 LTS.">
+  </div>
+  <figcaption>AI-generated illustration for Glodrik.</figcaption>
+</figure>
+
+<h2>Run Glodrik with Podman or Docker</h2>
+<p>The Ansible installer supports Debian 13 and Ubuntu 26.04 LTS alongside Red Hat Enterprise Linux 10 and AlmaLinux 10. For a rootless Docker installation, set <code>glodrik_container_engine: docker</code> in your installer inventory. Gateways have their own engine setting, <code>glodrik_gateway_container_engine</code>. <br />
+<a href="https://docs.glodrik.com/get-started/install/">Read the installation guide</a>.</p>
+
+<h2>See what’s happening inside a container</h2>
+<p>If the HTTPS proxy stops responding, <code>glodrikctl status</code> shows which containers are running. Then run <code>glodrikctl debug glodrik-proxy ss -tln</code> to check which ports the proxy is listening on. Glodrik starts a separate troubleshooting container with tools such as <code>ps</code>, <code>curl</code> and <code>strace</code>. The proxy can keep running while you inspect it. <br />
+<a href="/blog/debugging-minimal-containers/">See how debugging minimal containers works</a>.</p>
+<p>The same CLI starts, stops and restarts Glodrik or a gateway. When you stop Glodrik or apply an update, the HTTPS proxy can show a maintenance page to browser users and return HTTP 503 to API clients. <br />
+<a href="https://docs.glodrik.com/administration/operate/#start-and-stop-the-services">See the service commands</a>.</p>
+
+<h2>Follow a job before its playbook starts</h2>
+<p>Job output now shows what happens before Ansible starts. If a job is waiting for a project sync, you can open that sync from the output. If a worker is preparing an execution environment image, you can see that step too. This release also fixes a timeout that could stop the first job using a new execution environment.</p>
+
+<h2>Install or upgrade</h2>
+<p>Download the 0.2.1 installer from GitHub Releases. If you’re updating from 0.2.0, back up your installation and run the new installer with your existing inventory. <br />
+<a href="$repository/releases/tag/0.2.1">Download Glodrik 0.2.1 and read the full release notes</a><br />
+<a href="https://docs.glodrik.com/administration/backup-and-upgrade/#update">Read the upgrade guide</a></p>

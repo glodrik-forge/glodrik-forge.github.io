@@ -14,6 +14,12 @@ date = 2026-12-14
 summary = "Host your own Ansible Galaxy with the Library and run playbooks against Windows hosts over WinRM or SSH."
 
 [[posts]]
+slug = "glodrik-0-2-1"
+title = "Glodrik 0.2.1 adds rootless Docker and container debugging"
+date = 2026-12-16
+summary = "Install on Debian 13 or Ubuntu 26.04 LTS, run Glodrik with rootless Docker and inspect containers with glodrikctl debug."
+
+[[posts]]
 slug = "debugging-minimal-containers"
 title = "Debugging containers that have no shell"
 date = 2026-12-16
