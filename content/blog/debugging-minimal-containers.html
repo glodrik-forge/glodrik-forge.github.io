@@ -1,0 +1,64 @@
+<p>Minimal and distroless images often leave out shells, package managers and diagnostic tools. Project Hummingbird takes that approach. Its work powers the <a href="https://www.redhat.com/en/blog/red-hat-hardened-images">Red Hat Hardened Images</a> catalog. With fewer packages in the runtime image, there’s less to patch. When a service stops responding, though, you still need to see what’s running, check which ports are open or read a configuration file. Try opening Bash in Hummingbird’s nginx image and you’ll hit the problem right away.</p>
+<pre><code>$$ podman run -d --name web quay.io/hummingbird/nginx:latest
+$$ podman exec -it web bash
+Error: crun: executable file `bash` not found in $$PATH</code></pre>
+<p>With rootless Podman, you can bring your tools in a second container and inspect the running service without rebuilding its image or restarting it. Glodrik 0.2.1 uses this approach in <code>glodrikctl debug</code>. The examples below use plain Podman commands you can run against your own containers.</p>
+
+<h2>A container is processes in namespaces</h2>
+<p>The Linux kernel gives a container’s processes their own view of the process list (the PID namespace), network interfaces and ports (the network namespace) and files (the mount namespace). Podman can start a second container that joins the running container’s PID and network namespaces. Your tools come from the second container’s image. They see the processes and network of the first.</p>
+
+<h2>Step by step with rootless Podman</h2>
+<p>Start a debugging container in the process and network namespaces of <code>web</code>. The Fedora image has a shell and <code>dnf</code> for installing the tools you need.</p>
+<pre><code>$$ podman run --rm -it --pid=container:web --network=container:web \
+    registry.fedoraproject.org/fedora:latest bash
+# dnf -y install procps-ng iproute curl
+# ps -eo pid,user,args
+    PID USER     COMMAND
+      1 65532    nginx: master process /usr/sbin/nginx ...
+      2 65532    nginx: worker process
+# ss -tln
+LISTEN 0   511   0.0.0.0:8080   0.0.0.0:*
+# curl -sI http://127.0.0.1:8080/
+HTTP/1.1 200 OK</code></pre>
+<p>You can see nginx as PID 1 and reach it on <code>127.0.0.1</code> from the debugging container. <code>--rm</code> removes the debugging container when you leave the shell.</p>
+
+<h2>Reading the container’s files</h2>
+<p>On Linux, <code>/proc/&lt;pid&gt;/root</code> gives you that process’s view of the file system. With the shared PID namespace, <code>/proc/1/root</code> lets you reach nginx’s configuration, logs and volumes if your permissions allow it.</p>
+<pre><code># ls /proc/1/root/etc/nginx
+ls: cannot access '/proc/1/root/etc/nginx': Permission denied</code></pre>
+<p>Here nginx runs as a different user. Add <code>SYS_PTRACE</code> to inspect its files and trace it with <code>strace</code>. If you also need to capture packets with <code>tcpdump</code>, add <code>NET_RAW</code>.</p>
+<pre><code>$$ podman run --rm -it --pid=container:web --network=container:web \
+    --cap-add SYS_PTRACE \
+    registry.fedoraproject.org/fedora:latest bash
+# dnf -y install strace
+# ls /proc/1/root/etc/nginx
+conf.d  default.d  fastcgi.conf  ...
+# strace -p 1
+strace: Process 1 attached</code></pre>
+<p>Anything you change under <code>/proc/1/root</code> changes in the running container, so treat it like a shell on a production server.</p>
+
+<h2>Permissions in a rootless session</h2>
+<ul>
+  <li><strong>Rootless permissions.</strong> Start the debugging container from the same rootless Podman account that started the target. Capabilities granted to the debugging container are scoped to its user namespace.</li>
+  <li><strong>SELinux.</strong> SELinux policy can affect whether the debugging container can read the target’s files. The <a href="https://docs.podman.io/en/latest/markdown/podman-run.1.html#security-opt-option">Podman run reference</a> describes how to control label separation for a container.</li>
+  <li><strong>User ID mappings.</strong> If the target uses <code>--userns=keep-id</code>, remember that the same host user may appear under a different user ID in the debugging container. The username you see in <code>ps</code> reflects the debugger’s view.</li>
+</ul>
+
+<h2>How glodrikctl debug does it</h2>
+<p><code>glodrikctl debug</code> starts a troubleshooting container as Glodrik’s service account. It checks that the selected Glodrik or gateway container is running, joins its PID and network namespaces and adds <code>SYS_PTRACE</code> and <code>NET_RAW</code>. It passes <code>--security-opt=label=disable</code> for the troubleshooting container. The command works with Glodrik’s rootless Podman and rootless Docker installations.</p>
+<pre><code>glodrikctl debug glodrik-api            # a shell beside the API
+glodrikctl debug glodrik-proxy ss -tln  # one command
+glodrikctl debug glodrik-worker nc -zv -w3 host.example.com 22</code></pre>
+<p>Glodrik’s troubleshooting image, <code>ghcr.io/glodrik-forge/glodrik-debug</code>, is built on Hummingbird’s core-runtime builder image and uses Fedora Rawhide for additional packages. It includes tools such as <code>ps</code>, <code>ss</code>, <code>curl</code>, <code>strace</code> and <code>tcpdump</code>. The shell tries to start in <code>/proc/1/root</code>. The installer downloads the image with Glodrik’s other images, so it can be used without a network connection. <a href="https://docs.glodrik.com/administration/troubleshooting/">See Troubleshoot a Glodrik instance</a>.</p>
+<p>The image is public. You can run it directly against your own container.</p>
+<pre><code>$$ podman run --rm -it --pid=container:web --network=container:web \
+    --cap-add SYS_PTRACE --cap-add NET_RAW \
+    ghcr.io/glodrik-forge/glodrik-debug:latest</code></pre>
+
+<h2>The same idea on Kubernetes and Docker</h2>
+<p>On Kubernetes, <code>kubectl debug</code> adds an ephemeral container to a running pod. It shares the pod’s network. If the container runtime supports <code>--target</code>, the debugger can also see the named container’s processes. <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container">See the Kubernetes debugging guide</a>.</p>
+<pre><code>$$ kubectl debug -it POD --image=IMAGE --target=CONTAINER</code></pre>
+
+<p>Docker Desktop includes <code>docker debug</code>, which brings its own shell and tools to a container or image. In the debug shell, the <code>install</code> command adds tools from the Nix package collection to the toolbox. <a href="https://docs.docker.com/reference/cli/docker/debug/">See the Docker Debug reference</a>.</p>
+<pre><code>$$ docker debug CONTAINER</code></pre>
+<p>On a host where <code>docker debug</code> is unavailable, you can start a toolbox container with <code>docker run</code> and join the target’s namespaces using the same options as in the Podman example. <a href="https://docs.docker.com/reference/cli/docker/container/run/#pid">See the Docker run example</a>.</p>
