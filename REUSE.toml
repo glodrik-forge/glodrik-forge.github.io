@@ -5,7 +5,7 @@ version = 1
 
 # The website's text and illustrations.
 [[annotations]]
-path = ["content/**", "site/assets/forge-anvil.webp", "site/assets/release-0-2-1.webp", "site/assets/screenshots/*.webp", "README.md"]
+path = ["content/**", "site/assets/forge-anvil.webp", "site/assets/release-0-2-*.webp", "site/assets/screenshots/*.webp", "README.md"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 René Koch"
 SPDX-License-Identifier = "CC-BY-4.0"

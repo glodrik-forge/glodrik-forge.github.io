@@ -1,0 +1,29 @@
+<p>Glodrik 0.2.2 is out. You can now deploy Glodrik on Kubernetes or Red Hat OpenShift with Helm and run Ansible jobs in their own pods. Launch a playbook from Glodrik as usual. The worker starts a pod for the job and streams the output back to the Jobs view.</p>
+
+<figure class="post-figure">
+  <div class="app-shot">
+    <img src="/assets/release-0-2-2.webp" width="1536" height="1024" alt="A dwarf at an anvil beside the Glodrik 0.2.2 highlights for Kubernetes and OpenShift, Helm installation, gateway groups and S3 support for Library storage.">
+  </div>
+  <figcaption>AI-generated illustration for Glodrik.</figcaption>
+</figure>
+
+<h2>Run Glodrik and its jobs on Kubernetes</h2>
+<p>The chart puts the web UI, API and proxy in one namespace and the workers and their job pods in another. On Kubernetes, users reach Glodrik through an Ingress. On OpenShift, the chart uses a Route by default.</p>
+<p>You can run multiple replicas of the API, frontend, proxy and workers. Use the chart’s PostgreSQL and Valkey instances or connect your own. The Library can store collection archives on a persistent volume or in an S3-compatible bucket, which gives multiple API replicas a shared place to read and publish content.</p>
+
+<h2>Install with Helm</h2>
+<p>Create the two namespaces and install the 0.2.2 chart. Replace the example URL with the address your users will open.</p>
+<pre><code>kubectl create namespace glodrik
+kubectl create namespace glodrik-jobs
+helm install glodrik oci://ghcr.io/glodrik-forge/charts/glodrik \
+  --namespace glodrik --version 0.2.2 \
+  --set url=https://glodrik.example.com</code></pre>
+<p>For OpenShift instructions, storage settings and TLS setup, see the <a href="https://docs.glodrik.com/get-started/install-kubernetes/">Kubernetes and OpenShift installation guide</a>. The <a href="$repository/releases/tag/0.2.2">GitHub release</a> also includes the chart archive and image list for installations without internet access.</p>
+
+<h2>What else changed</h2>
+<ul>
+  <li><strong>Gateway groups.</strong> Give Glodrik several gateways for the same hosts. When a job starts, the worker chooses a reachable gateway from the group.</li>
+  <li><strong>Inventory gateways.</strong> Set a default gateway for hosts that have none of their own or from their inventory groups.</li>
+  <li><strong>Library storage on Podman and Docker.</strong> Single-host installations can also store collection archives in an S3-compatible bucket.</li>
+</ul>
+<p>The GitHub release includes the Podman and Docker installer alongside the Helm chart. <a href="$repository/releases/tag/0.2.2">Download Glodrik 0.2.2 and read the full release notes</a>.</p>
