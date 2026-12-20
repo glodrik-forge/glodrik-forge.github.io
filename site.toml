@@ -24,3 +24,9 @@ slug = "debugging-minimal-containers"
 title = "Debugging containers that have no shell"
 date = 2026-12-16
 summary = "Inspect processes, network ports and files in minimal containers with rootless Podman. See how Glodrik uses the same approach in glodrikctl debug."
+
+[[posts]]
+slug = "glodrik-0-2-2"
+title = "Glodrik 0.2.2 adds Kubernetes and OpenShift support"
+date = 2026-12-20
+summary = "Install Glodrik with Helm and run Ansible jobs in their own pods on Kubernetes or OpenShift."
